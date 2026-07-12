@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageOKR - 统计视图</title>
+    <style id="theme-vars">
+/* SageOKR Brand CSS — Apple-style liquid glass desktop app */
+/* Primary palette: sage green */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #415349;
+  --color-primary-hover: #324139;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #6A8A6A;
+  --color-destructive: #394C33;
+  --color-ring-focus: #3E354D;
+
+  /* Surface Colors */
+  --color-background: #FEFEFE;
+  --color-card: #FFFFFF;
+  --color-popover: #FFFFFF;
+  --color-muted: #F6F6F6;
+  --color-secondary: #EFEFEF;
+  --color-border: #ECEBEB;
+  --color-input: #E2E2E2;
+
+  /* Text Colors */
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+
+  /* Chart Colors */
+  --color-chart-1: #ACC5FF;
+  --color-chart-2: #688E91;
+  --color-chart-3: #FA99CA;
+  --color-chart-4: #FFBF6C;
+  --color-chart-5: #6A8A6A;
+
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur-sm: blur(12px) saturate(160%);
+  --glass-blur-md: blur(20px) saturate(180%);
+  --glass-blur-lg: blur(32px) saturate(200%);
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 35, 0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+
+  /* Typography */
+  --font-cn: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei", sans-serif;
+  --font-cn-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  --font-en: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "New York", "Georgia", "Times New Roman", var(--font-cn-serif);
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", monospace;
+  --font-stack: var(--font-en), var(--font-cn);
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
+  --font-weight-number: 500;
+
+  /* Animation */
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 220ms;
+  --duration-spring: 300ms;
+}
+
+/* Dark Mode */
+.dark {
+  --color-primary: #6A8A6A;
+  --color-primary-hover: #7A9A7A;
+  --color-primary-foreground: #0F1311;
+
+  --color-background: #1A1F1C;
+  --color-card: #222926;
+  --color-popover: #262C29;
+  --color-muted: #2A2F2C;
+  --color-secondary: #333936;
+  --color-border: #3A3F3C;
+  --color-input: #3A3F3C;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #A8A8AC;
+
+  --glass-bg: rgba(34, 41, 38, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.2);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Glass Panel Mixin (applied via class) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-sm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-lg {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-sheet);
+}
+
+/* Spacing Scale */
+/* 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 */
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ring-focus);
+  outline-offset: 2px;
+}
+
+/* Monospace Numbers */
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-number);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--color-background);
+    --color-card: var(--color-card);
+    --color-popover: var(--color-popover);
+    --color-primary: var(--color-primary);
+    --color-primary-foreground: var(--color-primary-foreground);
+    --color-secondary: var(--color-secondary);
+    --color-muted: var(--color-muted);
+    --color-accent: var(--color-accent);
+    --color-destructive: var(--color-destructive);
+    --color-border: var(--color-border);
+    --color-input: var(--color-input);
+    --color-chart-1: var(--color-chart-1);
+    --color-chart-2: var(--color-chart-2);
+    --color-chart-3: var(--color-chart-3);
+    --color-chart-4: var(--color-chart-4);
+    --color-chart-5: var(--color-chart-5);
+  }
+  @layer base {
+    body { background: var(--color-background); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased" style="background: var(--color-background); color: var(--color-text-primary); font-family: var(--font-stack);">
+    <main class="flex h-screen overflow-hidden">
+        <!-- Left Sidebar -->
+        <aside class="w-16 flex flex-col items-center py-6 gap-6 shrink-0" style="background: var(--color-muted);">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--color-primary);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 16l4-8 4 4 5-9"/>
+                </svg>
+            </div>
+            <nav class="flex flex-col items-center gap-4 mt-4">
+                <a data-dom-id="nav-home" href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-opacity duration-180 hover:opacity-70" style="color: var(--color-text-secondary);" title="列表">
+                    <i data-lucide="list" style="width:18px;height:18px;"></i>
+                </a>
+                <a data-dom-id="nav-agile-board" href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-opacity duration-180 hover:opacity-70" style="color: var(--color-text-secondary);" title="敏捷面板">
+                    <i data-lucide="columns-3" style="width:18px;height:18px;"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: var(--color-primary); color: var(--color-primary-foreground);" title="统计">
+                    <i data-lucide="bar-chart-3" style="width:18px;height:18px;"></i>
+                </a>
+                <a href="#" class="w-9 h-9 rounded-lg flex items-center justify-center transition-opacity duration-180 hover:opacity-70" style="color: var(--color-text-secondary);" title="时间轴">
+                    <i data-lucide="clock" style="width:18px;height:18px;"></i>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Right Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Bar -->
+            <header class="h-16 flex items-center justify-between px-6 shrink-0 glass-panel" style="border-radius: 0; border-top: none; border-left: none; border-right: none;">
+                <div class="flex items-center gap-3">
+                    <span class="text-base font-semibold" style="font-family: var(--font-en); letter-spacing: -0.02em;">SageOKR</span>
+                </div>
+                <nav class="flex items-center gap-1 p-1 rounded-lg" style="background: var(--color-muted);">
+                    <a data-dom-id="back-to-list" href="#" class="px-3 py-1.5 rounded-md text-sm transition-colors duration-180 hover:opacity-70" style="color: var(--color-text-secondary);">列表</a>
+                    <a data-dom-id="nav-agile-board" href="#" class="px-3 py-1.5 rounded-md text-sm transition-colors duration-180 hover:opacity-70" style="color: var(--color-text-secondary);">敏捷面板</a>
+                    <a href="#" class="px-3 py-1.5 rounded-md text-sm font-medium" style="background: var(--color-card); color: var(--color-text-primary); box-shadow: var(--shadow-sm);">统计</a>
+                    <a href="#" class="px-3 py-1.5 rounded-md text-sm transition-colors duration-180 hover:opacity-70" style="color: var(--color-text-secondary);">时间轴</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button class="w-8 h-8 rounded-full flex items-center justify-center transition-opacity duration-180 hover:opacity-70" style="background: var(--color-muted); color: var(--color-text-secondary);">
+                        <i data-lucide="bell" style="width:16px;height:16px;"></i>
+                    </button>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--color-primary); color: var(--color-primary-foreground);">U</div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="flex-1 overflow-y-auto p-6" style="background: var(--color-background);">
+                <div class="max-w-[1200px] mx-auto space-y-6">
+
+                    <!-- Section 1: Metric Cards -->
+                    <section class="grid grid-cols-4 gap-4">
+                        <!-- Card 1: 本周期 OKR -->
+                        <div class="glass-panel p-5 flex flex-col items-start">
+                            <div class="tabular-nums whitespace-nowrap" style="font-size: 36px; font-family: var(--font-mono); font-weight: var(--font-weight-number); color: var(--color-text-primary);">12</div>
+                            <div class="text-sm mt-1" style="color: var(--color-text-secondary);">本周期 OKR</div>
+                        </div>
+                        <!-- Card 2: 已完成 -->
+                        <div class="glass-panel p-5 flex flex-col items-start">
+                            <div class="flex items-baseline gap-2">
+                                <div class="tabular-nums whitespace-nowrap" style="font-size: 36px; font-family: var(--font-mono); font-weight: var(--font-weight-number); color: var(--color-text-primary);">5</div>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm mt-1" style="color: var(--color-text-secondary);">已完成</div>
+                        </div>
+                        <!-- Card 3: 平均完成率 -->
+                        <div class="glass-panel p-5 flex flex-col items-start">
+                            <div class="flex items-baseline gap-2">
+                                <div class="tabular-nums whitespace-nowrap" style="font-size: 36px; font-family: var(--font-mono); font-weight: var(--font-weight-number); color: var(--color-text-primary);">68%</div>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19V5"/>
+                                    <path d="M5 12l7-7 7 7"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm mt-1" style="color: var(--color-text-secondary);">平均完成率</div>
+                        </div>
+                        <!-- Card 4: 本周打卡 -->
+                        <div class="glass-panel p-5 flex flex-col items-start">
+                            <div class="flex items-baseline gap-2">
+                                <div class="tabular-nums whitespace-nowrap" style="font-size: 36px; font-family: var(--font-mono); font-weight: var(--font-weight-number); color: var(--color-text-primary);">23</div>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="text-sm mt-1" style="color: var(--color-text-secondary);">本周打卡</div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2 & 3: Charts Row -->
+                    <section class="grid grid-cols-2 gap-4">
+                        <!-- Donut Chart: 学科分布 -->
+                        <div class="glass-panel p-6">
+                            <h3 class="text-sm font-semibold mb-5" style="font-family: var(--font-cn); color: var(--color-text-primary);">学科分布</h3>
+                            <div class="flex items-center gap-8">
+                                <!-- CSS Conic-Gradient Donut -->
+                                <div class="relative shrink-0" style="width: 160px; height: 160px;">
+                                    <svg viewBox="0 0 36 36" style="width: 160px; height: 160px; transform: rotate(-90deg);">
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-chart-1)" stroke-width="5" stroke-dasharray="22 65.97" stroke-dashoffset="0"/>
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-chart-2)" stroke-width="5" stroke-dasharray="19.36 68.61" stroke-dashoffset="-22"/>
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-chart-3)" stroke-width="5" stroke-dasharray="15.82 72.15" stroke-dashoffset="-41.36"/>
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-chart-4)" stroke-width="5" stroke-dasharray="17.59 70.38" stroke-dashoffset="-57.18"/>
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="var(--color-chart-5)" stroke-width="5" stroke-dasharray="13.19 74.78" stroke-dashoffset="-74.78"/>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-xs" style="color: var(--color-text-secondary);">5 学科</span>
+                                    </div>
+                                </div>
+                                <!-- Legend -->
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--color-chart-1);"></span>
+                                        <span class="text-sm" style="color: var(--color-text-primary);">语文</span>
+                                        <span class="text-sm ml-auto tabular-nums" style="color: var(--color-text-secondary);">25%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--color-chart-2);"></span>
+                                        <span class="text-sm" style="color: var(--color-text-primary);">数学</span>
+                                        <span class="text-sm ml-auto tabular-nums" style="color: var(--color-text-secondary);">22%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--color-chart-3);"></span>
+                                        <span class="text-sm" style="color: var(--color-text-primary);">英语</span>
+                                        <span class="text-sm ml-auto tabular-nums" style="color: var(--color-text-secondary);">18%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--color-chart-4);"></span>
+                                        <span class="text-sm" style="color: var(--color-text-primary);">物理</span>
+                                        <span class="text-sm ml-auto tabular-nums" style="color: var(--color-text-secondary);">20%</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--color-chart-5);"></span>
+                                        <span class="text-sm" style="color: var(--color-text-primary);">化学</span>
+                                        <span class="text-sm ml-auto tabular-nums" style="color: var(--color-text-secondary);">15%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Line Chart: 完成率趋势 -->
+                        <div class="glass-panel p-6">
+                            <h3 class="text-sm font-semibold mb-5" style="font-family: var(--font-cn); color: var(--color-text-primary);">完成率趋势</h3>
+                            <div class="relative" style="height: 200px;">
+                                <svg viewBox="0 0 400 200" style="width: 100%; height: 100%; overflow: visible;">
+                                    <defs>
+                                        <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#6A8A6A" stop-opacity="0.25"/>
+                                            <stop offset="100%" stop-color="#6A8A6A" stop-opacity="0.02"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Baseline -->
+                                    <line x1="40" y1="180" x2="380" y2="180" stroke="var(--color-border)" stroke-width="1"/>
+                                    <!-- Y-axis labels -->
+                                    <text x="30" y="184" text-anchor="end" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-mono)">0</text>
+                                    <text x="30" y="104" text-anchor="end" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-mono)">50</text>
+                                    <text x="30" y="24" text-anchor="end" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-mono)">100</text>
+                                    <!-- Gradient fill area -->
+                                    <polygon points="65,142 113,126 161,110 209,102 257,86 305,78 353,66 380,62 380,180 65,180" fill="url(#lineGrad)"/>
+                                    <!-- Line -->
+                                    <polyline points="65,142 113,126 161,110 209,102 257,86 305,78 353,66 380,62" fill="none" stroke="#6A8A6A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Data dots -->
+                                    <circle cx="65" cy="142" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="113" cy="126" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="161" cy="110" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="209" cy="102" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="257" cy="86" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="305" cy="78" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="353" cy="66" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <circle cx="380" cy="62" r="3.5" fill="var(--color-card)" stroke="#6A8A6A" stroke-width="2"/>
+                                    <!-- X-axis labels -->
+                                    <text x="65" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第1周</text>
+                                    <text x="113" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第2周</text>
+                                    <text x="161" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第3周</text>
+                                    <text x="209" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第4周</text>
+                                    <text x="257" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第5周</text>
+                                    <text x="305" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第6周</text>
+                                    <text x="353" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第7周</text>
+                                    <text x="380" y="198" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)" font-family="var(--font-cn)">第8周</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Top 5 OKR -->
+                    <section class="glass-panel p-6">
+                        <h3 class="text-sm font-semibold mb-5" style="font-family: var(--font-cn); color: var(--color-text-primary);">Top 5 OKR</h3>
+                        <div class="flex flex-col gap-4">
+                            <!-- OKR 1 -->
+                            <div class="flex items-center gap-4">
+                                <span class="tabular-nums text-sm w-6 text-center shrink-0" style="color: var(--color-text-secondary);">1</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-sm font-medium truncate" style="color: var(--color-text-primary);">完成语文阅读目标</span>
+                                        <span class="px-2 py-0.5 rounded text-xs whitespace-nowrap shrink-0" style="background: var(--color-chart-1); color: white; opacity: 0.85;">语文</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--color-muted);">
+                                        <div class="h-full rounded-full" style="width: 92%; background: var(--color-primary);"></div>
+                                    </div>
+                                </div>
+                                <span class="tabular-nums text-sm shrink-0" style="color: var(--color-text-secondary);">92%</span>
+                            </div>
+                            <!-- OKR 2 -->
+                            <div class="flex items-center gap-4">
+                                <span class="tabular-nums text-sm w-6 text-center shrink-0" style="color: var(--color-text-secondary);">2</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-sm font-medium truncate" style="color: var(--color-text-primary);">数学期中成绩提升</span>
+                                        <span class="px-2 py-0.5 rounded text-xs whitespace-nowrap shrink-0" style="background: var(--color-chart-2); color: white; opacity: 0.85;">数学</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--color-muted);">
+                                        <div class="h-full rounded-full" style="width: 85%; background: #4F6356;"></div>
+                                    </div>
+                                </div>
+                                <span class="tabular-nums text-sm shrink-0" style="color: var(--color-text-secondary);">85%</span>
+                            </div>
+                            <!-- OKR 3 -->
+                            <div class="flex items-center gap-4">
+                                <span class="tabular-nums text-sm w-6 text-center shrink-0" style="color: var(--color-text-secondary);">3</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-sm font-medium truncate" style="color: var(--color-text-primary);">物理实验报告提交</span>
+                                        <span class="px-2 py-0.5 rounded text-xs whitespace-nowrap shrink-0" style="background: var(--color-chart-4); color: white; opacity: 0.85;">物理</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--color-muted);">
+                                        <div class="h-full rounded-full" style="width: 73%; background: #5A7A5E;"></div>
+                                    </div>
+                                </div>
+                                <span class="tabular-nums text-sm shrink-0" style="color: var(--color-text-secondary);">73%</span>
+                            </div>
+                            <!-- OKR 4 -->
+                            <div class="flex items-center gap-4">
+                                <span class="tabular-nums text-sm w-6 text-center shrink-0" style="color: var(--color-text-secondary);">4</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-sm font-medium truncate" style="color: var(--color-text-primary);">英语词汇量突破</span>
+                                        <span class="px-2 py-0.5 rounded text-xs whitespace-nowrap shrink-0" style="background: var(--color-chart-3); color: white; opacity: 0.85;">英语</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--color-muted);">
+                                        <div class="h-full rounded-full" style="width: 61%; background: var(--color-accent);"></div>
+                                    </div>
+                                </div>
+                                <span class="tabular-nums text-sm shrink-0" style="color: var(--color-text-secondary);">61%</span>
+                            </div>
+                            <!-- OKR 5 -->
+                            <div class="flex items-center gap-4">
+                                <span class="tabular-nums text-sm w-6 text-center shrink-0" style="color: var(--color-text-secondary);">5</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-sm font-medium truncate" style="color: var(--color-text-primary);">化学方程式掌握</span>
+                                        <span class="px-2 py-0.5 rounded text-xs whitespace-nowrap shrink-0" style="background: var(--color-chart-5); color: white; opacity: 0.85;">化学</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--color-muted);">
+                                        <div class="h-full rounded-full" style="width: 45%; background: #7FA07F;"></div>
+                                    </div>
+                                </div>
+                                <span class="tabular-nums text-sm shrink-0" style="color: var(--color-text-secondary);">45%</span>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

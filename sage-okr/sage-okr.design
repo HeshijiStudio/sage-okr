@@ -1,0 +1,130 @@
+{
+  "data": [
+    {
+      "id": "page-home-list",
+      "title": "主应用首页 - 列表视图",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752297600000,
+      "canvasData": {
+        "x": 0,
+        "y": 377,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home-list.html",
+        "interactions": [
+          {
+            "domId": "nav-agile-board",
+            "targetPageId": "page-agile-board"
+          },
+          {
+            "domId": "nav-stats",
+            "targetPageId": "page-stats"
+          },
+          {
+            "domId": "toggle-dark-mode",
+            "targetPageId": "page-home-dark",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-agile-board",
+      "title": "敏捷面板",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752297600000,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/agile-board.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-list"
+          },
+          {
+            "domId": "nav-stats",
+            "targetPageId": "page-stats"
+          },
+          {
+            "domId": "back-to-list",
+            "targetPageId": "page-home-list",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-stats",
+      "title": "统计视图",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752297600000,
+      "canvasData": {
+        "x": 620,
+        "y": 377,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/stats.html",
+        "interactions": [
+          {
+            "domId": "nav-home",
+            "targetPageId": "page-home-list"
+          },
+          {
+            "domId": "nav-agile-board",
+            "targetPageId": "page-agile-board"
+          },
+          {
+            "domId": "back-to-list",
+            "targetPageId": "page-home-list",
+            "hideEdge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-home-dark",
+      "title": "暗色模式首页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1752297600000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/home-dark.html",
+        "interactions": [
+          {
+            "domId": "nav-agile-board-dark",
+            "targetPageId": "page-agile-board"
+          },
+          {
+            "domId": "nav-stats-dark",
+            "targetPageId": "page-stats"
+          },
+          {
+            "domId": "toggle-light-mode",
+            "targetPageId": "page-home-list",
+            "hideEdge": true
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "SageOKR 学生目标管理",
+    "designLibrary": null
+  }
+}

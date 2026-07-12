@@ -1,0 +1,139 @@
+/* SageOKR Brand CSS — Apple-style liquid glass desktop app */
+/* Primary palette: sage green */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #415349;
+  --color-primary-hover: #324139;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #6A8A6A;
+  --color-destructive: #394C33;
+  --color-ring-focus: #3E354D;
+
+  /* Surface Colors */
+  --color-background: #FEFEFE;
+  --color-card: #FFFFFF;
+  --color-popover: #FFFFFF;
+  --color-muted: #F6F6F6;
+  --color-secondary: #EFEFEF;
+  --color-border: #ECEBEB;
+  --color-input: #E2E2E2;
+
+  /* Text Colors */
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+
+  /* Chart Colors */
+  --color-chart-1: #ACC5FF;
+  --color-chart-2: #688E91;
+  --color-chart-3: #FA99CA;
+  --color-chart-4: #FFBF6C;
+  --color-chart-5: #6A8A6A;
+
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur-sm: blur(12px) saturate(160%);
+  --glass-blur-md: blur(20px) saturate(180%);
+  --glass-blur-lg: blur(32px) saturate(200%);
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 35, 0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+
+  /* Typography */
+  --font-cn: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei", sans-serif;
+  --font-cn-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  --font-en: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "New York", "Georgia", "Times New Roman", var(--font-cn-serif);
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", monospace;
+  --font-stack: var(--font-en), var(--font-cn);
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
+  --font-weight-number: 500;
+
+  /* Animation */
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 220ms;
+  --duration-spring: 300ms;
+}
+
+/* Dark Mode */
+.dark {
+  --color-primary: #6A8A6A;
+  --color-primary-hover: #7A9A7A;
+  --color-primary-foreground: #0F1311;
+
+  --color-background: #1A1F1C;
+  --color-card: #222926;
+  --color-popover: #262C29;
+  --color-muted: #2A2F2C;
+  --color-secondary: #333936;
+  --color-border: #3A3F3C;
+  --color-input: #3A3F3C;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #A8A8AC;
+
+  --glass-bg: rgba(34, 41, 38, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.2);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Glass Panel Mixin (applied via class) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-sm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-lg {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-sheet);
+}
+
+/* Spacing Scale */
+/* 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 */
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ring-focus);
+  outline-offset: 2px;
+}
+
+/* Monospace Numbers */
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-number);
+}

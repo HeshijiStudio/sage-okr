@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageOKR - 敏捷面板</title>
+    <style id="theme-vars">
+/* SageOKR Brand CSS — Apple-style liquid glass desktop app */
+/* Primary palette: sage green */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #415349;
+  --color-primary-hover: #324139;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #6A8A6A;
+  --color-destructive: #394C33;
+  --color-ring-focus: #3E354D;
+
+  /* Surface Colors */
+  --color-background: #FEFEFE;
+  --color-card: #FFFFFF;
+  --color-popover: #FFFFFF;
+  --color-muted: #F6F6F6;
+  --color-secondary: #EFEFEF;
+  --color-border: #ECEBEB;
+  --color-input: #E2E2E2;
+
+  /* Text Colors */
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+
+  /* Chart Colors */
+  --color-chart-1: #ACC5FF;
+  --color-chart-2: #688E91;
+  --color-chart-3: #FA99CA;
+  --color-chart-4: #FFBF6C;
+  --color-chart-5: #6A8A6A;
+
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur-sm: blur(12px) saturate(160%);
+  --glass-blur-md: blur(20px) saturate(180%);
+  --glass-blur-lg: blur(32px) saturate(200%);
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 35, 0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+
+  /* Typography */
+  --font-cn: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei", sans-serif;
+  --font-cn-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  --font-en: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "New York", "Georgia", "Times New Roman", var(--font-cn-serif);
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", monospace;
+  --font-stack: var(--font-en), var(--font-cn);
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
+  --font-weight-number: 500;
+
+  /* Animation */
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 220ms;
+  --duration-spring: 300ms;
+}
+
+/* Dark Mode */
+.dark {
+  --color-primary: #6A8A6A;
+  --color-primary-hover: #7A9A7A;
+  --color-primary-foreground: #0F1311;
+
+  --color-background: #1A1F1C;
+  --color-card: #222926;
+  --color-popover: #262C29;
+  --color-muted: #2A2F2C;
+  --color-secondary: #333936;
+  --color-border: #3A3F3C;
+  --color-input: #3A3F3C;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #A8A8AC;
+
+  --glass-bg: rgba(34, 41, 38, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.2);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Glass Panel Mixin (applied via class) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-sm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-lg {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-sheet);
+}
+
+/* Spacing Scale */
+/* 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 */
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ring-focus);
+  outline-offset: 2px;
+}
+
+/* Monospace Numbers */
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-number);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--color-background);
+    --color-card: var(--color-card);
+    --color-popover: var(--color-popover);
+    --color-primary: var(--color-primary);
+    --color-primary-foreground: var(--color-primary-foreground);
+    --color-secondary: var(--color-secondary);
+    --color-muted: var(--color-muted);
+    --color-accent: var(--color-accent);
+    --color-destructive: var(--color-destructive);
+    --color-border: var(--color-border);
+    --color-input: var(--color-input);
+    --color-chart-1: var(--color-chart-1);
+    --color-chart-2: var(--color-chart-2);
+    --color-chart-3: var(--color-chart-3);
+    --color-chart-4: var(--color-chart-4);
+    --color-chart-5: var(--color-chart-5);
+  }
+  @layer base {
+    body { background: var(--color-background); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+      <!-- Top Bar (shared shell) -->
+      <header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-6 glass-panel-sm" style="border-radius: 0; border-top: none; border-left: none; border-right: none; box-shadow: var(--shadow-sm);">
+        <!-- Left: Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 flex items-center justify-center" style="background: var(--color-primary); border-radius: var(--radius-button);">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5L8 1Z" fill="var(--color-primary-foreground)"/></svg>
+          </div>
+          <span class="text-sm font-semibold truncate" style="color: var(--color-text-primary);">SageOKR</span>
+        </div>
+        <!-- Center-left: Page title -->
+        <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-4">
+          <span class="text-sm font-semibold" style="color: var(--color-text-primary);">敏捷面板</span>
+        </div>
+        <!-- Right: Cycle filter, density toggle, view tabs -->
+        <div class="flex items-center gap-3">
+          <!-- Cycle filter -->
+          <button class="h-8 px-3 flex items-center gap-1.5 text-xs whitespace-nowrap focus-ring" style="background: var(--color-muted); border: 1px solid var(--color-border); border-radius: var(--radius-button); color: var(--color-text-secondary); font-family: var(--font-stack);">
+            <i data-lucide="calendar" style="width:14px;height:14px;"></i>
+            <span>本周</span>
+            <i data-lucide="chevron-down" style="width:12px;height:12px;"></i>
+          </button>
+          <!-- Density toggle -->
+          <button class="w-8 h-8 flex items-center justify-center focus-ring" style="background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-button); color: var(--color-text-secondary);" aria-label="切换密度">
+            <i data-lucide="rows-3" style="width:14px;height:14px;"></i>
+          </button>
+          <!-- View mode tabs -->
+          <nav class="flex items-center h-8 gap-1 p-0.5" style="background: var(--color-muted); border-radius: var(--radius-button);">
+            <a href="home-list.html" data-dom-id="nav-home" class="h-7 px-3 flex items-center justify-center text-xs whitespace-nowrap focus-ring" style="border-radius: 6px; color: var(--color-text-secondary); text-decoration: none; transition: color var(--duration-fast) var(--ease-default);">列表</a>
+            <button class="h-7 px-3 flex items-center justify-center text-xs font-semibold whitespace-nowrap focus-ring" style="background: var(--color-card); border-radius: 6px; color: var(--color-text-primary); box-shadow: var(--shadow-sm);">敏捷面板</button>
+            <a href="stats.html" data-dom-id="nav-stats" class="h-7 px-3 flex items-center justify-center text-xs whitespace-nowrap focus-ring" style="border-radius: 6px; color: var(--color-text-secondary); text-decoration: none; transition: color var(--duration-fast) var(--ease-default);">统计</a>
+            <button class="h-7 px-3 flex items-center justify-center text-xs whitespace-nowrap focus-ring" style="border-radius: 6px; color: var(--color-text-secondary);">时间轴</button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Kanban Board Main Area -->
+      <section class="pt-20 pb-24 px-5 flex gap-4 overflow-x-auto no-scrollbar" style="min-height: calc(100vh - 0px);">
+
+        <!-- Column 1: Backlog -->
+        <div class="flex-shrink-0 flex flex-col" style="width: 268px;">
+          <div class="flex flex-col flex-1" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sm);">
+            <!-- Column Header -->
+            <div class="flex items-center justify-between px-4 pt-3 pb-2" style="border-top: 4px solid #9CA3AF;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5" style="background: #9CA3AF; border-radius: var(--radius-full);"></span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-primary);">Backlog</span>
+                <span class="h-5 px-1.5 flex items-center justify-center text-xs tabular-nums" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-text-secondary); font-family: var(--font-mono);">3</span>
+              </div>
+              <button class="w-6 h-6 flex items-center justify-center focus-ring" style="color: var(--color-text-secondary); background: transparent;" aria-label="添加">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+            <!-- Cards -->
+            <div class="flex flex-col gap-2.5 px-3 pb-3">
+              <!-- Card 1 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #9CA3AF; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">Q3 目标制定</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">梳理下半年关键结果</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 0%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">0%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/20</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">2</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-accent); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">张</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #9CA3AF; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">产品设计</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">评审新版交互方案</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 10%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">10%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/25</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">3</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-1); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">李</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #9CA3AF; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">团队建设</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">制定新人培训计划</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 0%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">0%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">08/01</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">1</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-3); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">王</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: To Do -->
+        <div class="flex-shrink-0 flex flex-col" style="width: 268px;">
+          <div class="flex flex-col flex-1" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sm);">
+            <div class="flex items-center justify-between px-4 pt-3 pb-2" style="border-top: 4px solid #ACC5FF;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5" style="background: #ACC5FF; border-radius: var(--radius-full);"></span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-primary);">To Do</span>
+                <span class="h-5 px-1.5 flex items-center justify-center text-xs tabular-nums" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-text-secondary); font-family: var(--font-mono);">2</span>
+              </div>
+              <button class="w-6 h-6 flex items-center justify-center focus-ring" style="color: var(--color-text-secondary); background: transparent;" aria-label="添加">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2.5 px-3 pb-3">
+              <!-- Card 1 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #ACC5FF; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">增长目标</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">完成用户增长数据看板搭建</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 15%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">15%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/18</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">4</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-primary); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">陈</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #ACC5FF; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">技术债务</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">重构权限模块核心逻辑</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 5%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">5%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/22</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">2</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-2); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">刘</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: In Progress (active) -->
+        <div class="flex-shrink-0 flex flex-col" style="width: 268px;">
+          <div class="flex flex-col flex-1" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sm);">
+            <div class="flex items-center justify-between px-4 pt-3 pb-2" style="border-top: 4px solid var(--color-primary);">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5" style="background: var(--color-primary); border-radius: var(--radius-full);"></span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-primary);">In Progress</span>
+                <span class="h-5 px-1.5 flex items-center justify-center text-xs tabular-nums" style="background: var(--color-primary); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-family: var(--font-mono);">3</span>
+              </div>
+              <button class="w-6 h-6 flex items-center justify-center focus-ring" style="color: var(--color-text-secondary); background: transparent;" aria-label="添加">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2.5 px-3 pb-3">
+              <!-- Card 1 (dragging state) -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-md); transform: translateY(-4px);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-primary); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">营收目标</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">优化结算流程自动化</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 65%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">65%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/15</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">3</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-4); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">赵</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-primary); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">客户成功</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">设计 NPS 问卷自动化触发</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 40%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">40%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/12</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">2</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-5); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">周</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-primary); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">产品迭代</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">上线敏捷面板看板视图</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 80%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">80%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/10</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">5</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-accent); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">孙</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 4: Review -->
+        <div class="flex-shrink-0 flex flex-col" style="width: 268px;">
+          <div class="flex flex-col flex-1" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sm);">
+            <div class="flex items-center justify-between px-4 pt-3 pb-2" style="border-top: 4px solid #FFBF6C;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5" style="background: #FFBF6C; border-radius: var(--radius-full);"></span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-primary);">Review</span>
+                <span class="h-5 px-1.5 flex items-center justify-center text-xs tabular-nums" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-text-secondary); font-family: var(--font-mono);">2</span>
+              </div>
+              <button class="w-6 h-6 flex items-center justify-center focus-ring" style="color: var(--color-text-secondary); background: transparent;" aria-label="添加">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2.5 px-3 pb-3">
+              <!-- Card 1 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #FFBF6C; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">运营目标</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">完成月度复盘报告模板</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 90%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">90%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/08</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">3</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-3); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">吴</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm);">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: #FFBF6C; border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate" style="color: var(--color-text-secondary);">合规审查</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-primary);">数据安全合规检查清单</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 85%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">85%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/06</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">2</span>
+                    <div class="w-5 h-5 flex items-center justify-center text-xs" style="background: var(--color-chart-1); border-radius: var(--radius-full); color: var(--color-primary-foreground); font-size: 10px;">郑</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 5: Done -->
+        <div class="flex-shrink-0 flex flex-col" style="width: 268px;">
+          <div class="flex flex-col flex-1" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius-sheet); box-shadow: var(--shadow-sm);">
+            <div class="flex items-center justify-between px-4 pt-3 pb-2" style="border-top: 4px solid var(--color-accent);">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5" style="background: var(--color-accent); border-radius: var(--radius-full);"></span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-primary);">Done</span>
+                <span class="h-5 px-1.5 flex items-center justify-center text-xs tabular-nums" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-text-secondary); font-family: var(--font-mono);">4</span>
+              </div>
+              <button class="w-6 h-6 flex items-center justify-center focus-ring" style="color: var(--color-text-secondary); background: transparent;" aria-label="添加">
+                <i data-lucide="plus" style="width:14px;height:14px;"></i>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2.5 px-3 pb-3">
+              <!-- Card 1 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm); opacity: 0.75;">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-accent); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate line-through" style="color: var(--color-text-secondary);">品牌升级</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-secondary); text-decoration: line-through;">更新官网视觉设计规范</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 100%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">100%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/03</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">4</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="border-radius: var(--radius-full);"><circle cx="10" cy="10" r="10" fill="var(--color-accent)"/><path d="M6 10L9 13L14 7" stroke="var(--color-primary-foreground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm); opacity: 0.75;">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-accent); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate line-through" style="color: var(--color-text-secondary);">架构优化</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-secondary); text-decoration: line-through;">完成微服务拆分方案评审</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 100%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">100%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">07/01</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">3</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="border-radius: var(--radius-full);"><circle cx="10" cy="10" r="10" fill="var(--color-accent)"/><path d="M6 10L9 13L14 7" stroke="var(--color-primary-foreground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm); opacity: 0.75;">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-accent); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate line-through" style="color: var(--color-text-secondary);">招聘目标</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-secondary); text-decoration: line-through;">发布高级后端工程师岗位</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 100%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">100%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">06/28</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">1</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="border-radius: var(--radius-full);"><circle cx="10" cy="10" r="10" fill="var(--color-accent)"/><path d="M6 10L9 13L14 7" stroke="var(--color-primary-foreground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+              <!-- Card 4 -->
+              <div class="kanban-card flex flex-col gap-2 p-3 cursor-default" style="background: var(--color-card); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-sm); opacity: 0.75;">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2" style="background: var(--color-accent); border-radius: var(--radius-full);"></span>
+                  <span class="text-xs truncate line-through" style="color: var(--color-text-secondary);">文化建设</span>
+                </div>
+                <p class="text-sm font-semibold leading-snug line-clamp-2" style="color: var(--color-text-secondary); text-decoration: line-through;">组织季度团队建设活动</p>
+                <div class="flex items-center gap-1.5">
+                  <div class="flex-1 h-1.5" style="background: var(--color-muted); border-radius: var(--radius-full); overflow: hidden;">
+                    <div class="h-full" style="width: 100%; background: var(--color-accent); border-radius: var(--radius-full);"></div>
+                  </div>
+                  <span class="text-xs tabular-nums whitespace-nowrap" style="color: var(--color-text-secondary); font-family: var(--font-mono);">100%</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1" style="color: var(--color-text-secondary);">
+                    <i data-lucide="calendar-clock" style="width:12px;height:12px;"></i>
+                    <span class="text-xs">06/25</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="h-5 w-5 flex items-center justify-center text-xs" style="background: var(--color-muted); border-radius: var(--radius-full); color: var(--color-accent); font-family: var(--font-mono); font-weight: var(--font-weight-number);">2</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="border-radius: var(--radius-full);"><circle cx="10" cy="10" r="10" fill="var(--color-accent)"/><path d="M6 10L9 13L14 7" stroke="var(--color-primary-foreground)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Hidden interaction: back-to-list -->
+      <a href="home-list.html" data-dom-id="back-to-list" class="hidden" aria-hidden="true">back-to-list</a>
+      <!-- Floating Add Button -->
+      <button class="fixed bottom-8 right-8 w-12 h-12 flex items-center justify-center focus-ring z-40" style="background: var(--color-accent); border-radius: var(--radius-full); box-shadow: var(--shadow-md); color: var(--color-primary-foreground); transition: transform var(--duration-fast) var(--ease-spring), box-shadow var(--duration-fast) var(--ease-default);" aria-label="新建任务" data-dom-id="fab-add-task">
+        <i data-lucide="plus" style="width:20px;height:20px;"></i>
+      </button>
+    </main>
+    <style>
+      /* Board-specific custom styles */
+      .kanban-card {
+        transition: transform var(--duration-fast) var(--ease-default), box-shadow var(--duration-fast) var(--ease-default);
+      }
+      .kanban-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+      .fab-add-task:hover {
+        transform: scale(1.05);
+        box-shadow: var(--shadow-lg);
+      }
+      .fab-add-task:active {
+        transform: scale(0.95);
+      }
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .kanban-card, .fab-add-task {
+          transition-duration: 0.01ms !important;
+        }
+        .kanban-card:hover {
+          transform: none;
+        }
+      }
+      /* Hover for nav tabs */
+      nav a:hover {
+        color: var(--color-text-primary) !important;
+      }
+      /* Column plus button hover */
+      button[aria-label="添加"]:hover {
+        background: var(--color-muted);
+        border-radius: var(--radius-full);
+      }
+    </style>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

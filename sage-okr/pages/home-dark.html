@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SageOKR - 暗色模式</title>
+    <style id="theme-vars">
+/* SageOKR Brand CSS — Apple-style liquid glass desktop app */
+/* Primary palette: sage green */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #415349;
+  --color-primary-hover: #324139;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #6A8A6A;
+  --color-destructive: #394C33;
+  --color-ring-focus: #3E354D;
+
+  /* Surface Colors */
+  --color-background: #FEFEFE;
+  --color-card: #FFFFFF;
+  --color-popover: #FFFFFF;
+  --color-muted: #F6F6F6;
+  --color-secondary: #EFEFEF;
+  --color-border: #ECEBEB;
+  --color-input: #E2E2E2;
+
+  /* Text Colors */
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #6E6E73;
+
+  /* Chart Colors */
+  --color-chart-1: #ACC5FF;
+  --color-chart-2: #688E91;
+  --color-chart-3: #FA99CA;
+  --color-chart-4: #FFBF6C;
+  --color-chart-5: #6A8A6A;
+
+  /* Glass Variables */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur-sm: blur(12px) saturate(160%);
+  --glass-blur-md: blur(20px) saturate(180%);
+  --glass-blur-lg: blur(32px) saturate(200%);
+
+  /* Radius */
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+  --shadow-glass: 0 8px 32px rgba(31, 38, 35, 0.08), inset 0 1px 0 rgba(255,255,255,0.5);
+
+  /* Typography */
+  --font-cn: "PingFang SC", "HarmonyOS Sans", "Microsoft YaHei", sans-serif;
+  --font-cn-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  --font-en: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "New York", "Georgia", "Times New Roman", var(--font-cn-serif);
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", monospace;
+  --font-stack: var(--font-en), var(--font-cn);
+  --font-weight-heading: 600;
+  --font-weight-body: 400;
+  --font-weight-number: 500;
+
+  /* Animation */
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 220ms;
+  --duration-spring: 300ms;
+}
+
+/* Dark Mode */
+.dark {
+  --color-primary: #6A8A6A;
+  --color-primary-hover: #7A9A7A;
+  --color-primary-foreground: #0F1311;
+
+  --color-background: #1A1F1C;
+  --color-card: #222926;
+  --color-popover: #262C29;
+  --color-muted: #2A2F2C;
+  --color-secondary: #333936;
+  --color-border: #3A3F3C;
+  --color-input: #3A3F3C;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #A8A8AC;
+
+  --glass-bg: rgba(34, 41, 38, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.16);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.2);
+  --shadow-glass: 0 8px 32px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* Glass Panel Mixin (applied via class) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-sm {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-lg {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-sheet);
+}
+
+/* Spacing Scale */
+/* 4 / 8 / 12 / 16 / 20 / 24 / 32 / 48 */
+
+/* Focus Ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ring-focus);
+  outline-offset: 2px;
+}
+
+/* Monospace Numbers */
+.tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-number);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--color-background);
+    --color-card: var(--color-card);
+    --color-popover: var(--color-popover);
+    --color-primary: var(--color-primary);
+    --color-primary-foreground: var(--color-primary-foreground);
+    --color-secondary: var(--color-secondary);
+    --color-muted: var(--color-muted);
+    --color-accent: var(--color-accent);
+    --color-destructive: var(--color-destructive);
+    --color-border: var(--color-border);
+    --color-input: var(--color-input);
+    --color-chart-1: var(--color-chart-1);
+    --color-chart-2: var(--color-chart-2);
+    --color-chart-3: var(--color-chart-3);
+    --color-chart-4: var(--color-chart-4);
+    --color-chart-5: var(--color-chart-5);
+  }
+  @layer base {
+    body { background: var(--color-background); color: var(--color-text-primary); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased" style="font-family: var(--font-stack);">
+    <main>
+<!-- Top Bar (64px, frosted dark glass) -->
+<header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-6" style="background: var(--glass-bg); backdrop-filter: var(--glass-blur-sm); -webkit-backdrop-filter: var(--glass-blur-sm); border-bottom: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);">
+  <!-- Left: Logo -->
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--color-primary);">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L14 4.5V11.5L8 15L2 11.5V4.5L8 1Z" fill="var(--color-primary-foreground)"/></svg>
+    </div>
+    <span class="text-base font-semibold tracking-tight" style="color: var(--color-text-primary);">SageOKR</span>
+  </div>
+
+  <!-- Center-left: Cycle selector + Search -->
+  <div class="absolute left-1/2 ml-[-180px] flex items-center gap-3">
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-text-secondary);"><rect x="1" y="2" width="12" height="10" rx="2"/><line x1="1" y1="5" x2="13" y2="5"/></svg>
+      <span class="text-sm font-medium whitespace-nowrap" style="color: var(--color-text-primary);">本周</span>
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-text-secondary);"><path d="M2.5 3.75L5 6.25L7.5 3.75"/></svg>
+    </div>
+    <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg" style="background: var(--color-muted); border: 1px solid var(--color-border); width: 200px;">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-text-secondary);"><circle cx="6" cy="6" r="4"/><line x1="9.2" y1="9.2" x2="13" y2="13"/></svg>
+      <span class="text-sm" style="color: var(--color-text-secondary);">搜索...</span>
+    </div>
+  </div>
+
+  <!-- Right: Moon icon (active) + Settings -->
+  <div class="flex items-center gap-3">
+    <button data-dom-id="toggle-light-mode" class="w-8 h-8 rounded-lg flex items-center justify-center transition-opacity" style="background: var(--color-muted);" aria-label="切换亮色模式">
+      <!-- Moon icon (dark mode active) -->
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-accent);"><path d="M14 8.5A6.5 6.5 0 0 1 7.5 2 6.5 6.5 0 1 0 14 8.5Z"/></svg>
+    </button>
+    <button class="w-8 h-8 rounded-lg flex items-center justify-center transition-opacity" style="background: transparent;" aria-label="设置">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-text-secondary);"><circle cx="9" cy="9" r="2.5"/><path d="M9 1.5V3M9 15V16.5M1.5 9H3M15 9H16.5M3.1 3.1L4.15 4.15M13.85 13.85L14.9 14.9M3.1 14.9L4.15 13.85M13.85 4.15L14.9 3.1"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Three-column layout -->
+<div class="pt-16 flex h-screen" style="background: var(--color-background);">
+
+  <!-- Left Sidebar (240px, dark glass) -->
+  <aside class="w-60 shrink-0 h-full overflow-y-auto no-scrollbar p-4 flex flex-col gap-6" style="background: var(--glass-bg); backdrop-filter: var(--glass-blur-md); -webkit-backdrop-filter: var(--glass-blur-md); border-right: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);">
+
+    <!-- 学科 Section -->
+    <section>
+      <h3 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--color-text-secondary);">学科</h3>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-primary); color: var(--color-primary-foreground);">全部</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">语文</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">数学</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">英语</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">物理</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">化学</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">生物</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">历史</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">地理</span>
+        <span class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-opacity" style="background: var(--color-muted); color: var(--color-text-primary); border: 1px solid var(--color-border);">政治</span>
+      </div>
+    </section>
+
+    <!-- 周期 Section -->
+    <section>
+      <h3 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--color-text-secondary);">周期</h3>
+      <div class="flex flex-col gap-1">
+        <button class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="background: var(--color-primary); color: var(--color-primary-foreground);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5"/><polyline points="7 4 7 7 9.5 8.5"/></svg>
+          <span class="font-medium">本周</span>
+        </button>
+        <button class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="color: var(--color-text-primary);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="12" height="9" rx="2"/><line x1="1" y1="6" x2="13" y2="6"/></svg>
+          <span>本月</span>
+        </button>
+        <button class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="color: var(--color-text-primary);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="12" height="10" rx="2"/><line x1="4" y1="6" x2="4" y2="6.01"/><line x1="7" y1="6" x2="7" y2="6.01"/><line x1="10" y1="6" x2="10" y2="6.01"/><line x1="4" y1="9" x2="4" y2="9.01"/><line x1="7" y1="9" x2="7" y2="9.01"/><line x1="10" y1="9" x2="10" y2="9.01"/></svg>
+          <span>本季度</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 视图 Section -->
+    <section>
+      <h3 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--color-text-secondary);">视图</h3>
+      <div class="flex flex-col gap-1">
+        <button class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="color: var(--color-text-primary);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="1" width="10" height="12" rx="1"/><line x1="5" y1="4" x2="9" y2="4"/><line x1="5" y1="7" x2="9" y2="7"/><line x1="5" y1="10" x2="7" y2="10"/></svg>
+          <span>列表视图</span>
+        </button>
+        <button data-dom-id="nav-agile-board-dark" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="color: var(--color-text-primary);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="4" height="5" rx="1"/><rect x="5" y="1" width="4" height="5" rx="1"/><rect x="9" y="1" width="4" height="5" rx="1"/><rect x="1" y="8" width="4" height="5" rx="1"/><rect x="5" y="8" width="4" height="5" rx="1"/><rect x="9" y="8" width="4" height="5" rx="1"/></svg>
+          <span>看板视图</span>
+        </button>
+        <button data-dom-id="nav-stats-dark" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-left transition-opacity" style="color: var(--color-text-primary);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="11" x2="3" y2="7"/><line x1="7" y1="11" x2="7" y2="4"/><line x1="11" y1="11" x2="11" y2="2"/></svg>
+          <span>数据统计</span>
+        </button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Middle Column (OKR card list) -->
+  <section class="w-[360px] shrink-0 h-full overflow-y-auto no-scrollbar p-4 flex flex-col gap-3">
+
+    <!-- OKR Card 1 (selected) -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">语文</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">72%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">提升语文阅读理解能力</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">通过系统性阅读训练，提高文学鉴赏和文本分析能力</p>
+      <!-- Progress bar -->
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 72%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+    <!-- OKR Card 2 -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">数学</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">58%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">掌握高中数学核心知识</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">完成函数、数列、解析几何等核心模块学习</p>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 58%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+    <!-- OKR Card 3 -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">英语</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">85%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">英语词汇量突破六千</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">每日背诵新词，系统复习巩固已掌握词汇</p>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 85%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+    <!-- OKR Card 4 -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">物理</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">40%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">力学与电磁学专项突破</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">理解牛顿定律和麦克斯韦方程组的实际应用</p>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 40%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+    <!-- OKR Card 5 -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">化学</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">63%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">完成有机化学基础学习</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">掌握有机物命名、反应类型和基本合成方法</p>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 63%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+    <!-- OKR Card 6 -->
+    <div class="rounded-2xl p-4 cursor-pointer transition-all" style="background: var(--color-card); border: 1px solid var(--color-border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-medium px-2 py-0.5 rounded" style="background: var(--color-muted); color: var(--color-text-secondary);">生物</span>
+        <span class="text-xs tabular-nums" style="color: var(--color-text-secondary);">50%</span>
+      </div>
+      <h4 class="text-sm font-semibold mb-1 truncate" style="color: var(--color-text-primary);">遗传学单元全面掌握</h4>
+      <p class="text-xs mb-3 line-clamp-2" style="color: var(--color-text-secondary);">理解基因表达、遗传变异和进化论核心概念</p>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--color-muted);">
+        <div class="h-full rounded-full" style="width: 50%; background: var(--color-primary);"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Right Detail Pane -->
+  <section class="flex-1 h-full overflow-y-auto no-scrollbar p-6">
+
+    <!-- Selected OKR Detail -->
+    <div class="rounded-2xl p-6" style="background: var(--color-card); border: 1px solid var(--color-border);">
+
+      <!-- Header -->
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <span class="text-xs font-medium px-2 py-0.5 rounded inline-block mb-2" style="background: var(--color-muted); color: var(--color-text-secondary);">语文</span>
+          <h2 class="text-lg font-semibold mb-1" style="color: var(--color-text-primary);">提升语文阅读理解能力</h2>
+          <p class="text-sm" style="color: var(--color-text-secondary); font-family: var(--font-editorial);">通过系统性阅读训练，提高文学鉴赏和文本分析能力</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="tabular-nums text-2xl font-semibold" style="color: var(--color-primary);">72%</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="w-full h-2 rounded-full overflow-hidden mb-6" style="background: var(--color-muted);">
+        <div class="h-full rounded-full transition-all" style="width: 72%; background: var(--color-primary);"></div>
+      </div>
+
+      <!-- Key Results -->
+      <div class="flex flex-col gap-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--color-text-secondary);">关键结果</h3>
+
+        <!-- KR 1 -->
+        <div class="rounded-xl p-4 flex items-center gap-4" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background: var(--color-primary);">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="var(--color-primary-foreground)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 7.5 5.5 10.5 11.5 4"/></svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium truncate" style="color: var(--color-text-primary);">每周完成3篇精读文章分析</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-secondary);">已完成 18/20 篇</p>
+          </div>
+          <span class="tabular-nums text-sm font-medium shrink-0" style="color: var(--color-primary);">90%</span>
+        </div>
+
+        <!-- KR 2 -->
+        <div class="rounded-xl p-4 flex items-center gap-4" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+            <span class="text-xs font-semibold tabular-nums" style="color: var(--color-text-secondary);">2</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium truncate" style="color: var(--color-text-primary);">阅读完5本经典文学作品</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-secondary);">已完成 3/5 本</p>
+          </div>
+          <span class="tabular-nums text-sm font-medium shrink-0" style="color: var(--color-text-secondary);">60%</span>
+        </div>
+
+        <!-- KR 3 -->
+        <div class="rounded-xl p-4 flex items-center gap-4" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+            <span class="text-xs font-semibold tabular-nums" style="color: var(--color-text-secondary);">3</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium truncate" style="color: var(--color-text-primary);">文言文翻译准确率提升至85%</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-secondary);">当前准确率 72%</p>
+          </div>
+          <span class="tabular-nums text-sm font-medium shrink-0" style="color: var(--color-text-secondary);">55%</span>
+        </div>
+
+        <!-- KR 4 -->
+        <div class="rounded-xl p-4 flex items-center gap-4" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+          <div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background: var(--color-muted); border: 1px solid var(--color-border);">
+            <span class="text-xs font-semibold tabular-nums" style="color: var(--color-text-secondary);">4</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium truncate" style="color: var(--color-text-primary);">撰写12篇读书笔记</p>
+            <p class="text-xs mt-0.5" style="color: var(--color-text-secondary);">已完成 8/12 篇</p>
+          </div>
+          <span class="tabular-nums text-sm font-medium shrink-0" style="color: var(--color-text-secondary);">67%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Floating "+" button -->
+<button class="fixed bottom-8 right-8 w-12 h-12 rounded-full flex items-center justify-center transition-transform z-40" style="background: var(--color-primary); box-shadow: var(--shadow-lg);" aria-label="新建目标">
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="var(--color-primary-foreground)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="3" x2="11" y2="19"/><line x1="3" y1="11" x2="19" y2="11"/></svg>
+</button>
+    </main>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

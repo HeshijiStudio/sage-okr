@@ -1,0 +1,58 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-home-list", "page-agile-board", "page-stats", "page-home-dark"],
+    "output": "partials/project-shell.html",
+    "sharedRegions": ["topBar", "sidebar", "threeColumnLayout", "brandColors", "glassEffects"],
+    "privateRegions": ["mainContent", "viewTabs"],
+    "mutableSlots": ["activeViewTab", "pageTitle"],
+    "status": "planned",
+    "children": [
+      {
+        "nodeId": "gen-page-home-list",
+        "kind": "page-leaf",
+        "pageIds": ["page-home-list"],
+        "output": "pages/home-list.html",
+        "sharedRegions": [],
+        "privateRegions": ["lightModeColors", "OKRListContent", "selectedOKRDetail"],
+        "mutableSlots": ["activeViewTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-agile-board",
+        "kind": "page-leaf",
+        "pageIds": ["page-agile-board"],
+        "output": "pages/agile-board.html",
+        "sharedRegions": [],
+        "privateRegions": ["kanbanColumns", "boardCards", "columnHeaders"],
+        "mutableSlots": ["activeViewTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-stats",
+        "kind": "page-leaf",
+        "pageIds": ["page-stats"],
+        "output": "pages/stats.html",
+        "sharedRegions": [],
+        "privateRegions": ["metricCards", "charts", "topOKRList"],
+        "mutableSlots": ["activeViewTab"],
+        "status": "planned",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-home-dark",
+        "kind": "page-leaf",
+        "pageIds": ["page-home-dark"],
+        "output": "pages/home-dark.html",
+        "sharedRegions": [],
+        "privateRegions": ["darkModeColors", "moonIconActive"],
+        "mutableSlots": ["activeViewTab", "themeClass"],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}
